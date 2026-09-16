@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Bareconnect — Vanilla Storefront Example</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header class="topbar">
+        <div class="wrap">
+            <strong class="brand">Vanilla Storefront</strong>
+            <button id="cartBtn" class="cart-btn" aria-haspopup="dialog" aria-controls="cartDrawer">
+                Cart <span id="cartCount" class="badge" hidden>0</span>
+            </button>
+        </div>
+    </header>
+
+    <main class="wrap">
+        <p id="status" class="status" role="status"></p>
+        <div id="grid" class="grid" aria-live="polite"></div>
+    </main>
+
+    <!-- Cart drawer -->
+    <div id="cartOverlay" class="overlay" hidden></div>
+    <aside id="cartDrawer" class="drawer" role="dialog" aria-modal="true" aria-label="Your cart" hidden>
+        <div class="drawer-head">
+            <strong>Your cart</strong>
+            <button id="cartClose" class="icon-btn" aria-label="Close cart">&times;</button>
+        </div>
+        <div id="cartItems" class="cart-items"></div>
+        <div class="drawer-foot">
+            <div class="subtotal"><span>Subtotal</span><span id="subtotal">—</span></div>
+            <button id="checkoutBtn" class="checkout-btn" disabled>Checkout</button>
+            <p class="hint">Checkout is a secure, Bareconnect-hosted page. Payment never touches this site.</p>
+        </div>
+    </aside>
+
+    <!-- config.js is git-ignored; copy config.example.js to config.js first -->
+    <script src="config.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>

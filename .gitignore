@@ -1,0 +1,17 @@
+# Secrets & local config — never commit these (each example ships a *.example to copy)
+config.js
+**/config.js
+.env
+**/.env
+*.local
+
+# Dependencies / build
+node_modules/
+dist/
+build/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

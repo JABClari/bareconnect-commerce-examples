@@ -1,0 +1,16 @@
+{
+  "name": "bareconnect-node-headless",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Server-side Bareconnect Headless (Partner) API example — modern Node, zero dependencies.",
+  "engines": {
+    "node": ">=20.6"
+  },
+  "scripts": {
+    "stores": "node --env-file=.env list-stores.js",
+    "orders": "node --env-file=.env list-orders.js",
+    "order": "node --env-file=.env get-order.js",
+    "fulfill": "node --env-file=.env fulfill-order.js"
+  }
+}
