@@ -1,0 +1,37 @@
+<!--
+  Stitch product grid — paste this into a BareX "Custom Code" section in the Bareconnect builder.
+  Stitch renders the tokens server-side with your live catalogue before the page reaches the browser,
+  so there is no API call, no key and no JavaScript. See ./README.md.
+
+  Loops close with {{ end }}, conditionals with {{ endif }}. {{ ...price }} is already formatted —
+  never add a currency symbol. comparePrice is empty unless the product is on sale, so guard it.
+-->
+<style>
+  .bc-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 16px; }
+  .bc-card { border: 1px solid #eee; border-radius: 12px; overflow: hidden; text-decoration: none; color: inherit; display: block; }
+  .bc-card img { width: 100%; aspect-ratio: 1; object-fit: cover; display: block; }
+  .bc-card .b { padding: 10px 12px; }
+  .bc-card .name { font-size: 14px; }
+  .bc-card strong { display: inline-block; margin-top: 4px; }
+  .bc-card s { color: #999; margin-left: 6px; font-weight: 400; }
+  .bc-card .badge { float: right; font-size: 11px; font-weight: 600; color: #a11; }
+</style>
+
+<div class="bc-grid">
+{{ for product in products }}
+  <a class="bc-card" href="{{ product.url }}">
+    <img src="{{ product.image }}" alt="{{ product.name }}">
+    <div class="b">
+      {{ if product.comparePrice }}<span class="badge">Sale</span>{{ endif }}
+      <div class="name">{{ product.name }}</div>
+      <strong>{{ product.price }}</strong>{{ if product.comparePrice }}<s>{{ product.comparePrice }}</s>{{ endif }}
+    </div>
+  </a>
+{{ end }}
+</div>
+
+<!--
+  Scope it to one category or collection instead of the whole store by swapping the loop source:
+    {{ for product in category.dresses.products }} ... {{ end }}
+    {{ for product in collection.summer-sale.products }} ... {{ end }}
+-->

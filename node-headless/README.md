@@ -42,6 +42,7 @@ node --env-file=.env list-orders.js
 | `list-orders.js` | `GET /stores/{id}/orders` (cursor-paginated) |
 | `get-order.js` | `GET /stores/{id}/orders/{orderId}` (includes the profit block) |
 | `fulfill-order.js` | `PATCH /stores/{id}/orders/{orderId}/fulfill` |
+| `create-invoice.js` | Simple Books: upsert a contact, raise an invoice, record a payment (needs `books:read` + `books:write`) |
 | `.env.example` | Copy to `.env` (git-ignored) |
 
 ## The API

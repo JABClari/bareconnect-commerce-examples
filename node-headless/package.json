@@ -11,6 +11,7 @@
     "stores": "node --env-file=.env list-stores.js",
     "orders": "node --env-file=.env list-orders.js",
     "order": "node --env-file=.env get-order.js",
-    "fulfill": "node --env-file=.env fulfill-order.js"
+    "fulfill": "node --env-file=.env fulfill-order.js",
+    "invoice": "node --env-file=.env create-invoice.js"
   }
 }
