@@ -21,10 +21,11 @@ run here.
 | [`vanilla-storefront`](./vanilla-storefront) | HTML + JS, **zero dependencies** | publishable | Live catalog → cart → Bareconnect-hosted checkout |
 | [`node-headless`](./node-headless) | **Node 20.6+, zero dependencies** | secret (server-side) | List stores, read orders (with profit), fulfil, and raise Simple Books invoices — server-to-server |
 | [`stitch`](./stitch) | HTML in the BareX builder | **none** (server-rendered) | Live products & categories inside a Custom Code section via Stitch tokens |
+| [`bareconnect-embed`](./bareconnect-embed) | HTML + CSS in the BareX builder, **skill for Claude Code / AI builders** | **none** | Rules, a test list and a starter page for hand-built pages that survive the builder's Custom Code embed |
 | [`ucp-agent`](./ucp-agent) _(soon)_ | Node 20.6+ | UCP token | An AI agent discovers a store and places an order |
 
-> [`vanilla-storefront`](./vanilla-storefront), [`node-headless`](./node-headless) and
-> [`stitch`](./stitch) are complete and runnable today. Examples marked _(soon)_ are scaffolded with a
+> [`vanilla-storefront`](./vanilla-storefront), [`node-headless`](./node-headless),
+> [`stitch`](./stitch) and [`bareconnect-embed`](./bareconnect-embed) are complete and runnable today. Examples marked _(soon)_ are scaffolded with a
 > README + the spec they build on, and are the best place to contribute.
 
 ---

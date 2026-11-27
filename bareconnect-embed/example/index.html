@@ -1,0 +1,152 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Store home</title>
+
+<!-- ================= STYLES START ================= -->
+<style>
+/* ================= BASE START ================= */
+:root, .lp-root {
+  --lp-bg: #14110F; --lp-ink: #F3EEE7; --lp-muted: #B9B0A4; --lp-card: #201C19; --lp-accent: #E8B04A;
+  --lp-sans: var(--titleFontFamily, "Inter"), system-ui, sans-serif;
+}
+body:has(> #lp-site) { margin: 0; }
+:has(> .lp-root), :has(> :only-child > .lp-root) { padding-top: 0 !important; padding-bottom: 0 !important; }
+.lp-root {
+  position: relative; isolation: isolate; width: 100%; min-width: 0; max-width: 100%;
+  background-color: var(--lp-bg); color: var(--lp-ink); font-family: var(--lp-sans);
+  font-size: 16px; line-height: 1.55;
+}
+.lp-root:not(.lp-portal) { overflow-x: clip; }
+.lp-root :where(h1, h2, h3, p, li, summary, label) { color: inherit; font: inherit; line-height: inherit; letter-spacing: inherit; }
+.lp-root :where(a) { color: inherit; text-decoration: none; }
+.lp-root :where(button) { background: none; }
+.lp-root .lp-sizer { display: block; height: 0; overflow: hidden; visibility: hidden; font-size: 40px; line-height: 0; }
+.lp-root .lp-sizer::before { content: "x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x"; }
+.lp-root .lp-cq { container: lp / inline-size; }
+.lp-root .lp-wrap { max-width: 1120px; margin: 0 auto; padding: 0 32px; }
+@container lp (max-width: 560px) {
+  .lp-root .lp-cq > * { font-size: 14px; line-height: 1.65; }
+  .lp-root .lp-wrap { padding: 0 20px; }
+}
+/* ================= BASE END ================= */
+
+/* ================= HERO START ================= */
+.lp-root .lp-hero { padding: 96px 0 72px; text-align: center; }
+.lp-root .lp-hero h1 { font-size: clamp(40px, 7cqi, 80px); font-weight: 700; line-height: 1.05; margin: 0 0 28px; }
+.lp-root .lp-search { display: flex; gap: 8px; max-width: 520px; margin: 0 auto; }
+.lp-root .lp-search input {
+  flex: 1 1 auto; min-width: 0; padding: 14px 16px; border-radius: 999px; border: 0;
+  background: var(--lp-card); color: var(--lp-ink); font: inherit;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .12);
+}
+.lp-root .lp-btn {
+  flex: 0 0 auto; padding: 14px 22px; border-radius: 999px; border: 0; cursor: pointer;
+  background: var(--lp-accent); color: #14110F; font: inherit; font-weight: 600;
+}
+@container lp (max-width: 560px) {
+  .lp-root .lp-hero { padding: 64px 0 48px; }
+  .lp-root .lp-hero h1 { font-size: clamp(36px, 11cqi, 48px); }
+}
+/* ================= HERO END ================= */
+
+/* ================= PRODUCTS START ================= */
+.lp-root .lp-section { padding: 48px 0; }
+.lp-root .lp-h2 { font-size: clamp(26px, 4cqi, 40px); font-weight: 700; margin: 0 0 20px; }
+.lp-root .lp-rail {
+  display: grid; grid-auto-flow: column; grid-auto-columns: minmax(200px, 240px); gap: 16px;
+  overflow-x: auto; contain: inline-size; padding-bottom: 8px; scroll-snap-type: x mandatory;
+}
+.lp-root .lp-card { display: block; min-width: 0; scroll-snap-align: start; background: var(--lp-card); border-radius: 14px; overflow: hidden; }
+.lp-root .lp-card img { display: block; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; }
+.lp-root .lp-card-b { padding: 12px 14px 16px; }
+.lp-root .lp-card-name { margin: 0 0 4px; }
+.lp-root .lp-card-price { color: var(--lp-muted); }
+@container lp (max-width: 560px) {
+  .lp-root .lp-rail { grid-auto-columns: 70cqi; }
+}
+/* ================= PRODUCTS END ================= */
+
+/* ================= FAQ START ================= */
+.lp-root .lp-faq details { padding: 16px 0; box-shadow: 0 1px 0 rgba(255, 255, 255, .1); }
+.lp-root .lp-faq summary { cursor: pointer; font-weight: 600; }
+.lp-root .lp-faq p { color: var(--lp-muted); margin: 8px 0 0; }
+/* ================= FAQ END ================= */
+
+/* ================= REVEAL START ================= */
+@supports (animation-timeline: view()) { @media (prefers-reduced-motion: no-preference) {
+  .lp-root .lp-reveal { animation: lp-rise linear both; animation-timeline: view(); animation-range: entry 0% entry 55%; }
+} }
+@keyframes lp-rise { from { opacity: .45; translate: 0 18px; } }
+/* ================= REVEAL END ================= */
+</style>
+<!-- ================= STYLES END ================= -->
+
+<div class="lp-root" id="lp-site"><div class="lp-sizer" aria-hidden="true"></div><div class="lp-cq">
+<main>
+
+<!-- ================= HERO START ================= -->
+<section class="lp-hero">
+  <div class="lp-wrap">
+    <h1>Find something you will love</h1>
+    <form class="lp-search" method="GET" action="/shop" role="search">
+      <input type="search" name="query" placeholder="Search products" aria-label="Search products">
+      <button class="lp-btn" type="submit">Search</button>
+    </form>
+  </div>
+</section>
+<!-- ================= HERO END ================= -->
+
+<!-- ================= PRODUCTS START ================= -->
+<!-- One Stitch loop over all products, rendered on the server by Bareconnect. -->
+<section class="lp-section lp-reveal">
+  <div class="lp-wrap">
+    <h2 class="lp-h2">New arrivals</h2>
+    <div class="lp-rail">
+{{ for product in products }}
+      <a class="lp-card" href="{{ product.url }}">
+        <img src="{{ product.image }}" alt="{{ product.name }}" loading="lazy">
+        <div class="lp-card-b">
+          <p class="lp-card-name">{{ product.name }}</p>
+          <span class="lp-card-price">{{ product.price }}</span>
+        </div>
+      </a>
+{{ end }}
+    </div>
+  </div>
+</section>
+<!-- ================= PRODUCTS END ================= -->
+
+<!-- ================= FAQ START ================= -->
+<section class="lp-section lp-faq lp-reveal">
+  <div class="lp-wrap">
+    <h2 class="lp-h2">Questions</h2>
+    <details><summary>How long does delivery take?</summary><p>Replace this with your own delivery times.</p></details>
+    <details><summary>Can I return an item?</summary><p>Replace this with your own returns policy.</p></details>
+  </div>
+</section>
+<!-- ================= FAQ END ================= -->
+
+</main>
+</div></div>
+
+<!-- ================= SCRIPT START ================= -->
+<script>
+/* ================= READY START ================= */
+/* Waits for the DOM and the page root, because the builder may run this before inserting the HTML. */
+function lpReady(f){
+  var done=false;
+  function go(){ if(done||!document.getElementById('lp-site')) return false; done=true; f(); return true; }
+  function wait(){ if(go()) return; var mo=new MutationObserver(function(){ if(go()) mo.disconnect(); }); mo.observe(document.documentElement,{childList:true,subtree:true}); }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',wait); else wait();
+}
+/* ================= READY END ================= */
+
+/* ================= RAIL START ================= */
+/* The only JS on the page: hide the products section when the store has no products yet. */
+lpReady(function(){
+  var rail=document.querySelector('#lp-site .lp-rail');
+  if(rail && !rail.querySelector('.lp-card')) rail.closest('.lp-section').style.display='none';
+});
+/* ================= RAIL END ================= */
+</script>
+<!-- ================= SCRIPT END ================= -->
