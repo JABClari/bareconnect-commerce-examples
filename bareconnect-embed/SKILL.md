@@ -1,6 +1,6 @@
 ---
 name: bareconnect-embed
-description: Build a hand-made single-file page (landing page, shop home, campaign page) that works when pasted into a Bareconnect BareX Custom Code section or full-page embed. Use when creating a new embed page, or when a page looks or behaves differently inside the builder than on its own - host colours or fonts leaking in, the page spilling off the right edge in the editor or on a phone, modals opening in the wrong place, the phone menu not opening, animations frozen, or the page going unstyled or blank after saving.
+description: Build a hand-made single-file page (landing page, shop home, campaign page) that works when pasted into a Bareconnect BareX Custom Code section or full-page embed, or audit and fix someone's existing HTML/CSS/JS for it. Use when creating a new embed page, when asked whether existing code will work in a Bareconnect code section, or when a page looks or behaves differently inside the builder than on its own - host colours or fonts leaking in, the page spilling off the right edge in the editor or on a phone, modals opening in the wrong place, the phone menu not opening, animations frozen, or the page going unstyled or blank after saving.
 ---
 
 # Building pages for the Bareconnect builder
@@ -14,7 +14,11 @@ Assume four things from the start:
 - It may insert your HTML after the browser has finished loading, or run your script before the HTML exists.
 - It stores your code inside a JSON page record, so some characters do not survive a save.
 
-Every rule below comes from a real page breaking live. Follow the order of work at the end for a new page.
+Every rule below comes from a real page breaking live. Follow the order of work near the end for a new page, and
+**Audit an existing page** at the very end when someone brings their own code.
+
+Ready-made blocks that follow these rules are in [`snippets/`](./snippets); copy-paste prompts are in
+[`PROMPTS.md`](./PROMPTS.md) and [`AUDIT.md`](./AUDIT.md).
 
 Throughout, `my-` stands for your page's prefix. Pick a short one per page (`lp-`, `shop-`, `sj-`).
 
@@ -389,3 +393,99 @@ Tips: test inside a small host page that has a viewport tag (without it every wi
 14. Compressed images, one `src` each (18)
 15. Run the host tests (21) and axe (20); test again after saving in the builder
 16. Hand over SEO title and description per page, JSON-LD as a separate snippet (19)
+
+## Audit an existing page
+
+Use this when someone brings their own HTML, CSS or JS and asks whether it will work in a Custom
+Code section, or how to fix it. Don't rebuild their page from scratch: keep their design, content
+and structure, and change only what the host breaks. [`AUDIT.md`](./AUDIT.md) has a ready prompt.
+
+**Step 1. Read everything first.** Every file, every `<style>`, `<link>`, `<script>` and inline
+`style`. Note the page's purpose, its sections and anything you can't see (external files you were
+not given). List those as "not verified" in the report.
+
+**Step 2. Run the checklist.** For each item, note the line or selector, what breaks in the host,
+and the fix. Cite the section of this skill that covers it.
+
+1. **Global selectors and resets (2).** `*`, `html`, `body`, bare `h1`-`h6`, `p`, `a`, `img`,
+   `button`, `input`, `ul`, normalize or Tailwind preflight, `* { box-sizing; margin: 0 }`. These
+   restyle the store's navbar, footer and cart. Fix: scope every rule under one root class, drop the
+   reset, add the short `:where()` guard.
+2. **Unprefixed names (1).** Classes, IDs, custom properties, keyframes and data attributes without
+   one page prefix; generic names (`.container`, `.btn`, `.hero`, `.card`, `#menu`) collide with the
+   theme. Fix: one prefix everywhere, including strings in JS.
+3. **Window-based sizing (0).** `@media (max-width/min-width)`, `vw`, `vh`, `100vh`, `100dvh`,
+   `innerWidth`. The page gets the block's width, not the window's; `100vh` heroes overflow inside
+   the editor and jump on phones. Fix: container queries, `cqi`, the sizer; heights from content or
+   `min-height` in `svh` only for a screen-filling hero, never a whole page.
+4. **`position: fixed` and `sticky` (5, 6, 7).** Modals, drawers, menus, toasts, fixed backgrounds,
+   sticky navs. A builder wrapper with `transform`, `filter` or `will-change` traps `fixed`; sticky
+   only lasts to the end of the section. Fix: `popover` or `<dialog>`, or move overlays to `<body>`;
+   no sticky nav inside the embed; scroll lock on `<html>`.
+5. **Script timing (8, 9).** `DOMContentLoaded`, `window.onload`, jQuery `$(document).ready`,
+   `defer` assumptions, code that queries elements at the top of the script, `document.write`. The
+   builder may insert the HTML after load or run the script first. Fix: the `myReady` helper waiting
+   for the root; heavy work after `load` with a timeout; zero-size guards.
+6. **Hidden until JS (13).** `opacity: 0`, `visibility: hidden` or `display: none` undone by a class
+   that JS or a scroll observer adds (AOS, WOW, GSAP `from()`), loaders and splash screens. If the
+   script fails, the content is gone. Fix: CSS reveals starting at 0.45 opacity, default content in
+   the HTML.
+7. **External dependencies (3, 4, 18).** Frameworks and libraries from CDNs (jQuery, Bootstrap,
+   Tailwind CDN, GSAP, Swiper), iframes, embeds, web fonts, icon fonts. Each costs load time and some
+   fight the theme (Bootstrap and Tailwind preflight are resets). Fix: replace with CSS or a few lines
+   of JS where you can; use the host font `var(--titleFontFamily)`; keep at most one extra font
+   family; no iframes; inline SVG icons with their own size.
+8. **Styles inside the markup (11).** `<style>` or stylesheet `<link>` nested in the body, or a page
+   that hides itself until CSS loads. Fix: styles and font links at the top level, before the root;
+   no opacity guard.
+9. **Hard-coded products (15).** Product cards with fixed names, prices, images or `/product/...`
+   links, category links typed by hand. They go stale the day a price changes. Fix: Stitch loops
+   (`category.SLUG.products`, `collection.SLUG.products`, `products sort newest limit N`), with `if`
+   guards for sale price, image and stock.
+10. **Stitch tokens in comments or strings (15).** Any double brace in an HTML comment, CSS comment
+    or JS string is parsed as a real token, and a loop in a comment repeats once per product. Fix:
+    describe tokens in words; in JS build braces as `'{'+'{'`. Check: `grep -n '{{'`.
+11. **Forms (16).** Search forms that post to another site, use JS-only search, or use a field name
+    other than `query`; newsletter or contact forms posting to services that aren't set up. Fix:
+    `<form method="GET" action="/shop">` with `<input name="query">`; flag every other form action
+    for the owner to confirm.
+12. **Builder-unsafe characters (14).** Backslashes anywhere (regex escapes, `\n`, `\'`), HTML
+    entities inside `<script>`, `//` comments in JS, emoji. They break after the save round-trip.
+    Fix: the replacements in section 14. Check: `grep -c '\\'` prints 0.
+13. **Images and media (18).** `srcset`, `<picture>`, uncompressed images, autoplay video with
+    sound, no poster, no `width`/`height`. Fix: one `src`, compressed, sized, `loading="lazy"` below
+    the first screen; muted, short loops with a pause button.
+14. **SEO in the embed (19).** `<title>`, meta description, Open Graph tags or JSON-LD inside the
+    code. Fix: move them to the builder's SEO settings and head-code field.
+15. **Accessibility (20).** Missing alt text, skipped heading levels, more than one `h1` competing
+    with the theme, clickable `div`s, menus that don't work with a keyboard or don't close on Escape,
+    no visible focus, contrast below 4.5:1, motion without a `prefers-reduced-motion` guard, form
+    inputs without labels.
+16. **Performance and size.** Total code size: every section of the store's design is saved
+    together in one JSON record (16 MB in all, and escaping makes code larger), and every byte is sent
+    to each shopper. Flag inlined base64 images or fonts, minified libraries pasted in, and very long
+    pages; split a long page into several sections. Also flag images over
+    about 400 KB for a hero or 150 KB for a card, more than one or two third-party scripts, animation
+    loops that never pause, scroll handlers that are not passive.
+
+**Step 3. Report by severity.**
+
+- **Blocker:** the page breaks or breaks the store: global resets and selectors, backslashes or
+  entities in scripts, Stitch tokens in comments, content hidden until JS, iframes for core content.
+- **High:** visibly wrong in the host: window-based breakpoints and `vw`/`vh`, fixed or sticky
+  overlays, `DOMContentLoaded` timing, styles inside the markup, unprefixed generic names,
+  hard-coded products.
+- **Medium:** works but costs speed, upkeep or access: external libraries, extra fonts, heavy
+  images, `srcset`, wrong form actions, accessibility gaps, SEO tags in the embed.
+- **Low:** polish: START/END comments, naming, small cleanups.
+
+One line per issue: severity, where (line or selector), what breaks, the fix.
+
+**Step 4. Output the fixed page.** One complete, paste-ready file in the layout of section 11, not a
+diff. Keep the owner's look, copy and section order. Then run the host checklist (21) on it and the
+builder-safe checks (`grep -c '\\'` prints 0, `grep -n '{{'` shows only real tokens).
+
+**Step 5. List the changes.** A short list, grouped by the checklist item, that a non-developer can
+follow. End with anything you could not verify (external files you didn't get, real category slugs,
+whether the store uses the built-in navbar) and what the owner must set in the builder (font, SEO
+fields, section padding).

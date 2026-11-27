@@ -15,6 +15,9 @@ shipping.
 |---|---|
 | [`SKILL.md`](./SKILL.md) | The rules, with code: container queries instead of `@media`, prefixing, no CSS reset, top-level styles, popovers, CSS-first reveals, zero backslashes, Stitch-safe comments, store search, images, SEO, accessibility, host tests |
 | [`example/index.html`](./example/index.html) | A minimal page that follows the rules: hero with store search, a Stitch product rail, a `<details>` FAQ, CSS-only reveals, one tiny script |
+| [`snippets/`](./snippets) | Eight copy-paste blocks (hero search, category product row, category grid, new arrivals, FAQ, phone menu, contact and WhatsApp, CSS reveal), each tested in a local Bareconnect store |
+| [`PROMPTS.md`](./PROMPTS.md) | Two prompts for AI builders: build a new page, or audit and improve existing code |
+| [`AUDIT.md`](./AUDIT.md) | The audit prompt in full: issues by severity, a fixed paste-ready file and a change list |
 
 ## Use it with Claude Code
 
@@ -34,6 +37,12 @@ bareconnect-embed skill to build a landing page for my store".
 
 Other AI builders (Cursor, Lovable, Bolt, ChatGPT): paste `SKILL.md` into the project rules or the
 first message.
+
+## Already have a page?
+
+Ask whether it will work in the builder with the prompt in [`AUDIT.md`](./AUDIT.md). The skill's
+**Audit an existing page** section walks the agent through every known host problem, reports
+them by severity and hands back a fixed file.
 
 ## Use it as plain guidance
 
