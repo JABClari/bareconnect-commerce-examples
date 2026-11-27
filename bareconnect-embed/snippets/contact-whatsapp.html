@@ -1,0 +1,96 @@
+<!--
+  Snippet: contact and WhatsApp
+  What it does: a contact block with a WhatsApp button and the support email, both taken from
+  the store's settings, plus opening hours. Each button shows only when the store has that
+  value; the whole block is left out when it has neither.
+  Before you paste: save the WhatsApp number in Settings, Social links as digits with the
+  country code and no plus sign or spaces (for example 15551234567), and set a support email.
+  The WhatsApp link opens a chat with a first message already typed; change the words after
+  text= in the link (spaces written as %20).
+  Change: the heading, the line under it, the hours, and the colours in BASE.
+  Stitch: an if with or on the store whatsapp and email values; the store whatsapp and email
+  values.
+  Paste the whole file into one BareX Custom Code section. No JavaScript.
+-->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+
+<!-- ================= STYLES START ================= -->
+<style>
+/* ================= BASE START ================= */
+.bce-root {
+  --bce-bg: #F6F2EB; --bce-ink: #1D1915; --bce-muted: #5C534A; --bce-line: rgba(29, 25, 21, .14);
+  --bce-accent: #9A3F1C; --bce-on-accent: #FFFFFF;
+  --bce-sans: var(--titleFontFamily, "Inter"), system-ui, sans-serif;
+  position: relative; isolation: isolate; width: 100%; min-width: 0; max-width: 100%;
+  background-color: var(--bce-bg); color: var(--bce-ink); font-family: var(--bce-sans);
+  font-size: 16px; line-height: 1.55; text-align: left;
+}
+.bce-root:not(.bce-portal) { overflow-x: clip; }
+:has(> .bce-root), :has(> :only-child > .bce-root) { padding-top: 0 !important; padding-bottom: 0 !important; }
+.bce-root :where(h1, h2, h3, p, li, summary, label, dt, dd) { color: inherit; font: inherit; line-height: inherit; letter-spacing: inherit; margin: 0; }
+.bce-root :where(ul, ol) { list-style: none; margin: 0; padding: 0; }
+.bce-root :where(a) { color: inherit; text-decoration: none; }
+.bce-root :where(button) { background: none; }
+.bce-root :where(a, button, input, summary):focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+.bce-root .bce-sizer { display: block; height: 0; overflow: hidden; visibility: hidden; font-size: 40px; line-height: 0; }
+.bce-root .bce-sizer::before { content: "x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x"; }
+.bce-root .bce-cq { container: bce / inline-size; }
+.bce-root .bce-wrap { max-width: 1120px; margin: 0 auto; padding: 0 32px; }
+.bce-root .bce-sr { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+@container bce (max-width: 560px) { .bce-root .bce-wrap { padding: 0 20px; } }
+/* ================= BASE END ================= */
+
+/* ================= CONTACT START ================= */
+.bce-root .bce-contact { padding: 72px 0; }
+.bce-root .bce-contact-card { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 40px; align-items: center; padding: 44px; border-radius: 20px; background: #FFFFFF; box-shadow: 0 0 0 1px var(--bce-line); }
+.bce-root .bce-contact-h2 { font-size: clamp(26px, 3.4cqi, 38px); font-weight: 700; line-height: 1.15; letter-spacing: -.01em; margin-bottom: 10px; }
+.bce-root .bce-lead { color: var(--bce-muted); max-width: 42ch; }
+.bce-root .bce-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
+.bce-root .bce-contact-btn {
+  display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 22px; box-sizing: border-box;
+  border-radius: 999px; background: var(--bce-accent); color: var(--bce-on-accent); font-size: 15px; font-weight: 600; line-height: 1.2;
+}
+.bce-root .bce-contact-ghost { background: transparent; color: var(--bce-ink); box-shadow: inset 0 0 0 1px var(--bce-line); overflow-wrap: anywhere; }
+.bce-root .bce-contact-ghost:hover { box-shadow: inset 0 0 0 1px var(--bce-ink); }
+.bce-root .bce-hours { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 10px 24px; font-size: 15px; }
+.bce-root .bce-hours dt { font-weight: 600; }
+.bce-root .bce-hours dd { color: var(--bce-muted); text-align: right; }
+@container bce (max-width: 760px) {
+  .bce-root .bce-contact-card { grid-template-columns: minmax(0, 1fr); gap: 28px; padding: 28px; }
+  .bce-root .bce-hours dd { text-align: left; }
+}
+@container bce (max-width: 560px) {
+  .bce-root .bce-contact { padding: 48px 0; }
+  .bce-root .bce-contact-card { padding: 24px 20px; border-radius: 16px; }
+  .bce-root .bce-contact-btn { width: 100%; }
+}
+/* ================= CONTACT END ================= */
+</style>
+<!-- ================= STYLES END ================= -->
+
+<!-- ================= CONTACT START ================= -->
+{{ if store.whatsapp or store.email }}
+<div class="bce-root" id="bce-contact"><div class="bce-sizer" aria-hidden="true"></div><div class="bce-cq">
+  <section class="bce-contact" aria-labelledby="bce-contact-title">
+    <div class="bce-wrap">
+      <div class="bce-contact-card">
+        <div>
+          <h2 class="bce-contact-h2" id="bce-contact-title">Talk to us</h2>
+          <p class="bce-lead">Not sure which scent to pick, or ordering for an event? Send us a message and a real person will answer.</p>
+          <div class="bce-actions">
+            {{ if store.whatsapp }}<a class="bce-contact-btn" href="https://wa.me/{{ store.whatsapp }}?text=Hello%2C%20I%20have%20a%20question" target="_blank" rel="noopener">Chat on WhatsApp<span class="bce-sr"> (opens in a new tab)</span></a>{{ endif }}
+            {{ if store.email }}<a class="bce-contact-btn bce-contact-ghost" href="mailto:{{ store.email }}">Email us<span class="bce-sr"> at {{ store.email }}</span></a>{{ endif }}
+          </div>
+        </div>
+        <dl class="bce-hours" aria-label="Opening hours">
+          <dt>Monday to Friday</dt><dd>9:00 to 18:00</dd>
+          <dt>Saturday</dt><dd>10:00 to 16:00</dd>
+          <dt>Sunday</dt><dd>Closed</dd>
+        </dl>
+      </div>
+    </div>
+  </section>
+</div></div>
+{{ endif }}
+<!-- ================= CONTACT END ================= -->

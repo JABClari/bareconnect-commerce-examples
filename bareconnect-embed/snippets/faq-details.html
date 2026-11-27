@@ -1,0 +1,95 @@
+<!--
+  Snippet: FAQ
+  What it does: questions that open and close on tap, built on details and summary, so it
+  works with no JavaScript, with the keyboard and with screen readers. Opening one closes the
+  others (the shared name attribute); remove name="bce-faq" to let several stay open.
+  Change: the heading, each question and answer (copy a whole details block to add one), and
+  the colours in BASE.
+  Stitch: none.
+  Paste the whole file into one BareX Custom Code section.
+-->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+
+<!-- ================= STYLES START ================= -->
+<style>
+/* ================= BASE START ================= */
+.bce-root {
+  --bce-bg: #F6F2EB; --bce-ink: #1D1915; --bce-muted: #5C534A; --bce-line: rgba(29, 25, 21, .14);
+  --bce-accent: #9A3F1C; --bce-on-accent: #FFFFFF;
+  --bce-sans: var(--titleFontFamily, "Inter"), system-ui, sans-serif;
+  position: relative; isolation: isolate; width: 100%; min-width: 0; max-width: 100%;
+  background-color: var(--bce-bg); color: var(--bce-ink); font-family: var(--bce-sans);
+  font-size: 16px; line-height: 1.55; text-align: left;
+}
+.bce-root:not(.bce-portal) { overflow-x: clip; }
+:has(> .bce-root), :has(> :only-child > .bce-root) { padding-top: 0 !important; padding-bottom: 0 !important; }
+.bce-root :where(h1, h2, h3, p, li, summary, label, dt, dd) { color: inherit; font: inherit; line-height: inherit; letter-spacing: inherit; margin: 0; }
+.bce-root :where(ul, ol) { list-style: none; margin: 0; padding: 0; }
+.bce-root :where(a) { color: inherit; text-decoration: none; }
+.bce-root :where(button) { background: none; }
+.bce-root :where(a, button, input, summary):focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+.bce-root .bce-sizer { display: block; height: 0; overflow: hidden; visibility: hidden; font-size: 40px; line-height: 0; }
+.bce-root .bce-sizer::before { content: "x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x"; }
+.bce-root .bce-cq { container: bce / inline-size; }
+.bce-root .bce-wrap { max-width: 1120px; margin: 0 auto; padding: 0 32px; }
+.bce-root .bce-sr { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+@container bce (max-width: 560px) { .bce-root .bce-wrap { padding: 0 20px; } }
+/* ================= BASE END ================= */
+
+/* ================= FAQ START ================= */
+.bce-root .bce-faq { padding: 72px 0; }
+.bce-root .bce-faq-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 48px; }
+.bce-root .bce-faq-h2 { font-size: clamp(26px, 3.4cqi, 38px); font-weight: 700; line-height: 1.15; letter-spacing: -.01em; }
+.bce-root .bce-faq-list { box-shadow: 0 -1px 0 var(--bce-line); }
+.bce-root .bce-q { box-shadow: 0 1px 0 var(--bce-line); }
+.bce-root .bce-q summary {
+  display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  padding: 20px 0; cursor: pointer; list-style: none; font-size: 17px; font-weight: 600; line-height: 1.35;
+}
+.bce-root .bce-q summary::-webkit-details-marker { display: none; }
+.bce-root .bce-q summary::marker { content: ""; }
+.bce-root .bce-plus { position: relative; flex: 0 0 18px; width: 18px; height: 18px; }
+.bce-root .bce-plus::before, .bce-root .bce-plus::after { content: ""; position: absolute; left: 0; top: 8px; width: 18px; height: 2px; border-radius: 2px; background: currentColor; transition: rotate .25s ease; }
+.bce-root .bce-plus::after { rotate: 90deg; }
+.bce-root .bce-q[open] .bce-plus::after { rotate: 0deg; }
+.bce-root .bce-a { padding: 0 40px 22px 0; color: var(--bce-muted); }
+.bce-root .bce-a a { color: var(--bce-ink); text-decoration: underline; text-underline-offset: 3px; }
+@container bce (max-width: 760px) { .bce-root .bce-faq-grid { grid-template-columns: minmax(0, 1fr); gap: 20px; } }
+@container bce (max-width: 560px) {
+  .bce-root .bce-faq { padding: 52px 0; }
+  .bce-root .bce-q summary { font-size: 16px; padding: 18px 0; }
+  .bce-root .bce-a { padding-right: 0; }
+}
+@media (prefers-reduced-motion: reduce) { .bce-root .bce-plus::before, .bce-root .bce-plus::after { transition: none; } }
+/* ================= FAQ END ================= */
+</style>
+<!-- ================= STYLES END ================= -->
+
+<!-- ================= FAQ START ================= -->
+<div class="bce-root" id="bce-faq"><div class="bce-sizer" aria-hidden="true"></div><div class="bce-cq">
+  <section class="bce-faq" aria-labelledby="bce-faq-title">
+    <div class="bce-wrap bce-faq-grid">
+      <h2 class="bce-faq-h2" id="bce-faq-title">Questions</h2>
+      <div class="bce-faq-list">
+        <details class="bce-q" name="bce-faq">
+          <summary>How long does delivery take?<span class="bce-plus" aria-hidden="true"></span></summary>
+          <p class="bce-a">Orders leave the studio within two working days. Most arrive three to five days after that.</p>
+        </details>
+        <details class="bce-q" name="bce-faq">
+          <summary>How long does a candle burn?<span class="bce-plus" aria-hidden="true"></span></summary>
+          <p class="bce-a">Our large candles burn for about 50 hours. Trim the wick before each light for a clean flame.</p>
+        </details>
+        <details class="bce-q" name="bce-faq">
+          <summary>Can I return an item?<span class="bce-plus" aria-hidden="true"></span></summary>
+          <p class="bce-a">Yes, unused items can come back within 14 days. Write to us and we will send the details.</p>
+        </details>
+        <details class="bce-q" name="bce-faq">
+          <summary>Do you wrap gifts?<span class="bce-plus" aria-hidden="true"></span></summary>
+          <p class="bce-a">Every order can be gift wrapped for free. Add a note at checkout and we will hand-write the card.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+</div></div>
+<!-- ================= FAQ END ================= -->

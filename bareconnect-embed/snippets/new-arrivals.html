@@ -1,0 +1,95 @@
+<!--
+  Snippet: new arrivals strip
+  What it does: a dark band with the store's newest products in compact cards that scroll
+  sideways. The first card carries a Just in label. The band hides itself (in CSS) when the
+  store has no products yet.
+  Change: the heading, the link label, how many show (limit 6), and the colours in BASE and in
+  the band (the band uses the ink colour as its background).
+  Stitch: one loop over all products with sort newest and limit 6; per product the url, image,
+  name and price; loop.first in an if for the label.
+  Paste the whole file into one BareX Custom Code section. No JavaScript.
+-->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+
+<!-- ================= STYLES START ================= -->
+<style>
+/* ================= BASE START ================= */
+.bce-root {
+  --bce-bg: #F6F2EB; --bce-ink: #1D1915; --bce-muted: #5C534A; --bce-line: rgba(29, 25, 21, .14);
+  --bce-accent: #9A3F1C; --bce-on-accent: #FFFFFF;
+  --bce-sans: var(--titleFontFamily, "Inter"), system-ui, sans-serif;
+  position: relative; isolation: isolate; width: 100%; min-width: 0; max-width: 100%;
+  background-color: var(--bce-bg); color: var(--bce-ink); font-family: var(--bce-sans);
+  font-size: 16px; line-height: 1.55; text-align: left;
+}
+.bce-root:not(.bce-portal) { overflow-x: clip; }
+:has(> .bce-root), :has(> :only-child > .bce-root) { padding-top: 0 !important; padding-bottom: 0 !important; }
+.bce-root :where(h1, h2, h3, p, li, summary, label, dt, dd) { color: inherit; font: inherit; line-height: inherit; letter-spacing: inherit; margin: 0; }
+.bce-root :where(ul, ol) { list-style: none; margin: 0; padding: 0; }
+.bce-root :where(a) { color: inherit; text-decoration: none; }
+.bce-root :where(button) { background: none; }
+.bce-root :where(a, button, input, summary):focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+.bce-root .bce-sizer { display: block; height: 0; overflow: hidden; visibility: hidden; font-size: 40px; line-height: 0; }
+.bce-root .bce-sizer::before { content: "x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x"; }
+.bce-root .bce-cq { container: bce / inline-size; }
+.bce-root .bce-wrap { max-width: 1120px; margin: 0 auto; padding: 0 32px; }
+.bce-root .bce-sr { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+@container bce (max-width: 560px) { .bce-root .bce-wrap { padding: 0 20px; } }
+/* ================= BASE END ================= */
+
+/* ================= NEW ARRIVALS START ================= */
+.bce-root.bce-new { background-color: var(--bce-ink); color: var(--bce-bg); }
+.bce-root.bce-new:not(:has(.bce-ncard)) { display: none; }
+.bce-root .bce-new-in { padding: 56px 0; }
+.bce-root .bce-new-head { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; margin-bottom: 20px; }
+.bce-root .bce-new-h2 { font-size: clamp(24px, 3cqi, 34px); font-weight: 700; line-height: 1.15; letter-spacing: -.01em; }
+.bce-root .bce-new-more { flex: 0 0 auto; font-size: 15px; font-weight: 600; text-decoration: underline; text-underline-offset: 4px; }
+.bce-root .bce-strip {
+  display: grid; grid-auto-flow: column; grid-auto-columns: calc((100% - 2 * 16px) / 3); gap: 16px;
+  overflow-x: auto; contain: inline-size; scroll-snap-type: x mandatory; padding-bottom: 12px; scrollbar-width: thin;
+}
+.bce-root .bce-ncard { min-width: 0; scroll-snap-align: start; }
+.bce-root .bce-ncard-link { display: grid; grid-template-columns: 96px minmax(0, 1fr); align-items: center; gap: 14px; padding: 10px; border-radius: 14px; background: rgba(255, 255, 255, .06); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .1); }
+.bce-root .bce-ncard-link:hover { background: rgba(255, 255, 255, .1); }
+.bce-root .bce-ncard-media { aspect-ratio: 1; border-radius: 10px; overflow: hidden; background: rgba(255, 255, 255, .08); }
+.bce-root .bce-ncard-media img { display: block; width: 100%; height: 100%; max-width: none; object-fit: cover; }
+.bce-root .bce-tag { display: inline-block; margin-bottom: 4px; padding: 1px 8px; border-radius: 999px; background: var(--bce-bg); color: var(--bce-ink); font-size: 11px; font-weight: 600; letter-spacing: .02em; }
+.bce-root .bce-ncard-name { font-size: 15px; font-weight: 600; line-height: 1.3; overflow-wrap: anywhere; }
+.bce-root .bce-ncard-price { font-size: 14px; opacity: .78; }
+@container bce (max-width: 900px) { .bce-root .bce-strip { grid-auto-columns: calc((100% - 16px) / 2.2); } }
+@container bce (max-width: 560px) {
+  .bce-root .bce-new-in { padding: 44px 0; }
+  .bce-root .bce-strip { grid-auto-columns: 80%; gap: 12px; }
+  .bce-root .bce-ncard-link { grid-template-columns: 80px minmax(0, 1fr); }
+}
+/* ================= NEW ARRIVALS END ================= */
+</style>
+<!-- ================= STYLES END ================= -->
+
+<!-- ================= NEW ARRIVALS START ================= -->
+<div class="bce-root bce-new" id="bce-new"><div class="bce-sizer" aria-hidden="true"></div><div class="bce-cq">
+  <section class="bce-new-in" aria-labelledby="bce-new-title">
+    <div class="bce-wrap">
+      <div class="bce-new-head">
+        <h2 class="bce-new-h2" id="bce-new-title">New arrivals</h2>
+        <a class="bce-new-more" href="/shop">Shop all</a>
+      </div>
+      <ul class="bce-strip">
+{{ for p in products sort newest limit 6 }}
+        <li class="bce-ncard">
+          <a class="bce-ncard-link" href="{{ p.url }}">
+            <div class="bce-ncard-media">{{ if p.image }}<img src="{{ p.image }}" alt="" width="192" height="192" loading="lazy" decoding="async">{{ endif }}</div>
+            <div>
+              {{ if loop.first }}<span class="bce-tag">Just in</span>{{ endif }}
+              <p class="bce-ncard-name">{{ p.name }}</p>
+              <p class="bce-ncard-price">{{ p.price }}</p>
+            </div>
+          </a>
+        </li>
+{{ end }}
+      </ul>
+    </div>
+  </section>
+</div></div>
+<!-- ================= NEW ARRIVALS END ================= -->

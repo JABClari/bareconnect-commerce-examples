@@ -1,0 +1,145 @@
+<!--
+  Snippet: navigation bar with a phone menu
+  Use it only when the store does NOT use Bareconnect's built-in navbar (turn that off first,
+  or you get two menus).
+  What it does: on a wide block, the store name and a row of links. On a narrow block, a menu
+  button opens a panel from the right with the same links and a store search. The panel is a
+  native popover: it opens with no JavaScript, sits above everything (no builder wrapper,
+  transform or z-index can trap it), closes on Escape, on a tap outside or on the close button,
+  and the page behind it stops scrolling while it is open.
+  It is not sticky on purpose: inside a builder section, sticky only lasts until the end of
+  that section.
+  Change: the fixed links (Shop all, Gift sets, Our story), how many categories show (limit 4),
+  and the colours in BASE. Keep the id bce-menu unique on the page.
+  Stitch: an if/else on the store logo (logo, else the store name); one loop over categories
+  with sort name and limit 4, using each category's url and name, in the bar and in the panel.
+  Paste the whole file into one BareX Custom Code section at the top of the page.
+-->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+
+<!-- ================= STYLES START ================= -->
+<style>
+/* ================= BASE START ================= */
+.bce-root {
+  --bce-bg: #F6F2EB; --bce-ink: #1D1915; --bce-muted: #5C534A; --bce-line: rgba(29, 25, 21, .14);
+  --bce-accent: #9A3F1C; --bce-on-accent: #FFFFFF;
+  --bce-sans: var(--titleFontFamily, "Inter"), system-ui, sans-serif;
+  position: relative; isolation: isolate; width: 100%; min-width: 0; max-width: 100%;
+  background-color: var(--bce-bg); color: var(--bce-ink); font-family: var(--bce-sans);
+  font-size: 16px; line-height: 1.55; text-align: left;
+}
+.bce-root:not(.bce-portal) { overflow-x: clip; }
+:has(> .bce-root), :has(> :only-child > .bce-root) { padding-top: 0 !important; padding-bottom: 0 !important; }
+.bce-root :where(h1, h2, h3, p, li, summary, label, dt, dd) { color: inherit; font: inherit; line-height: inherit; letter-spacing: inherit; margin: 0; }
+.bce-root :where(ul, ol) { list-style: none; margin: 0; padding: 0; }
+.bce-root :where(a) { color: inherit; text-decoration: none; }
+.bce-root :where(button) { background: none; }
+.bce-root :where(a, button, input, summary):focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+.bce-root .bce-sizer { display: block; height: 0; overflow: hidden; visibility: hidden; font-size: 40px; line-height: 0; }
+.bce-root .bce-sizer::before { content: "x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x"; }
+.bce-root .bce-cq { container: bce / inline-size; }
+.bce-root .bce-wrap { max-width: 1120px; margin: 0 auto; padding: 0 32px; }
+.bce-root .bce-sr { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+@container bce (max-width: 560px) { .bce-root .bce-wrap { padding: 0 20px; } }
+/* ================= BASE END ================= */
+
+/* ================= NAV START ================= */
+.bce-root .bce-nav { box-shadow: 0 1px 0 var(--bce-line); }
+.bce-root .bce-nav-in { display: flex; align-items: center; justify-content: space-between; gap: 24px; min-height: 68px; }
+.bce-root .bce-brand { display: flex; align-items: center; min-width: 0; font-size: 19px; font-weight: 700; letter-spacing: -.01em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.bce-root .bce-brand img { display: block; height: 36px; width: auto; max-width: 160px; object-fit: contain; }
+.bce-root .bce-links { display: flex; align-items: center; gap: 28px; white-space: nowrap; font-size: 15px; font-weight: 500; }
+.bce-root .bce-links a { padding: 6px 0; }
+.bce-root .bce-links a:hover { text-decoration: underline; text-underline-offset: 6px; }
+.bce-root .bce-burger {
+  display: none; flex: 0 0 auto; align-items: center; gap: 10px; height: 40px; margin: 0; padding: 0 14px;
+  border: 0; border-radius: 999px; cursor: pointer; color: var(--bce-ink); font: inherit; font-size: 15px; font-weight: 600;
+  box-shadow: inset 0 0 0 1px var(--bce-line);
+}
+.bce-root .bce-bars { position: relative; display: block; width: 18px; height: 12px; }
+.bce-root .bce-bars::before, .bce-root .bce-bars::after { content: ""; position: absolute; left: 0; width: 18px; height: 2px; border-radius: 2px; background: currentColor; }
+.bce-root .bce-bars::before { top: 1px; }
+.bce-root .bce-bars::after { bottom: 1px; }
+@container bce (max-width: 760px) {
+  .bce-root .bce-links { display: none; }
+  .bce-root .bce-burger { display: inline-flex; }
+  .bce-root .bce-nav-in { min-height: 60px; }
+}
+
+/* The panel lives in the browser's top layer when open. Its rules use plain sizes, not
+   container queries, because the top layer is measured against the screen. */
+.bce-root .bce-menu {
+  position: fixed; inset: 0 0 0 auto; width: min(360px, 88%); height: 100%; max-height: none; margin: 0; padding: 20px 24px 32px;
+  box-sizing: border-box; border: 0; overflow-y: auto; overscroll-behavior: contain;
+  background-color: var(--bce-bg); color: var(--bce-ink); font-family: var(--bce-sans); font-size: 16px; line-height: 1.5;
+  box-shadow: -24px 0 48px rgba(29, 25, 21, .18);
+}
+.bce-root .bce-menu:not(:popover-open) { display: none; }
+.bce-root .bce-menu::backdrop { background: rgba(29, 25, 21, .42); }
+.bce-root .bce-menu-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 20px; }
+.bce-root .bce-menu-title { font-size: 13px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--bce-muted); }
+.bce-root .bce-close { width: 40px; height: 40px; margin: 0 -8px 0 0; padding: 0; border: 0; border-radius: 999px; cursor: pointer; color: var(--bce-ink); display: grid; place-items: center; }
+.bce-root .bce-close:hover { background: rgba(29, 25, 21, .06); }
+.bce-root .bce-x { position: relative; display: block; width: 18px; height: 18px; }
+.bce-root .bce-x::before, .bce-root .bce-x::after { content: ""; position: absolute; left: 0; top: 8px; width: 18px; height: 2px; border-radius: 2px; background: currentColor; rotate: 45deg; }
+.bce-root .bce-x::after { rotate: -45deg; }
+.bce-root .bce-menu-links a { display: block; padding: 14px 0; font-size: 20px; font-weight: 600; box-shadow: 0 1px 0 var(--bce-line); }
+.bce-root .bce-msearch { display: flex; gap: 8px; margin-top: 28px; }
+.bce-root .bce-msearch input {
+  flex: 1 1 auto; min-width: 0; width: auto; height: 46px; margin: 0; padding: 0 14px; box-sizing: border-box;
+  border: 0; border-radius: 12px; background: #FFFFFF; color: var(--bce-ink); font: inherit; font-size: 16px;
+  box-shadow: inset 0 0 0 1px var(--bce-line); -webkit-appearance: none; appearance: none;
+}
+.bce-root .bce-menu-btn {
+  flex: 0 0 auto; height: 46px; margin: 0; padding: 0 18px; box-sizing: border-box; border: 0; border-radius: 12px; cursor: pointer;
+  background: var(--bce-accent); color: var(--bce-on-accent); font: inherit; font-size: 15px; font-weight: 600; line-height: 1;
+}
+html:has(#bce-menu:popover-open) { overflow: hidden; }
+@media (prefers-reduced-motion: no-preference) {
+  .bce-root .bce-menu { transition: translate .28s cubic-bezier(.2, .7, .2, 1), display .28s allow-discrete, overlay .28s allow-discrete; }
+  @starting-style { .bce-root .bce-menu:popover-open { translate: 100% 0; } }
+  .bce-root .bce-menu:not(:popover-open) { translate: 100% 0; }
+}
+/* ================= NAV END ================= */
+</style>
+<!-- ================= STYLES END ================= -->
+
+<!-- ================= NAV START ================= -->
+<div class="bce-root" id="bce-nav"><div class="bce-sizer" aria-hidden="true"></div><div class="bce-cq">
+  <header class="bce-nav">
+    <nav class="bce-wrap bce-nav-in" aria-label="Main">
+      <a class="bce-brand" href="/">{{ if store.logo }}<img src="{{ store.logo }}" alt="{{ store.name }}" height="36">{{ else }}{{ store.name }}{{ endif }}</a>
+      <div class="bce-links">
+        <a href="/shop">Shop all</a>
+{{ for c in categories sort name limit 4 }}
+        <a href="{{ c.url }}">{{ c.name }}</a>
+{{ end }}
+        <a href="/shop?query=gift">Gift sets</a>
+        <a href="/#bce-story">Our story</a>
+      </div>
+      <button class="bce-burger" type="button" popovertarget="bce-menu" aria-label="Open menu"><span class="bce-bars" aria-hidden="true"></span><span aria-hidden="true">Menu</span></button>
+    </nav>
+  </header>
+
+  <div class="bce-menu" id="bce-menu" popover aria-label="Menu">
+    <div class="bce-menu-top">
+      <p class="bce-menu-title">Menu</p>
+      <button class="bce-close" type="button" popovertarget="bce-menu" popovertargetaction="hide" aria-label="Close menu"><span class="bce-x" aria-hidden="true"></span></button>
+    </div>
+    <nav class="bce-menu-links" aria-label="Menu links">
+      <a href="/shop">Shop all</a>
+{{ for c in categories sort name limit 4 }}
+      <a href="{{ c.url }}">{{ c.name }}</a>
+{{ end }}
+      <a href="/shop?query=gift">Gift sets</a>
+      <a href="/#bce-story">Our story</a>
+    </nav>
+    <form class="bce-msearch" method="GET" action="/shop" role="search">
+      <label class="bce-sr" for="bce-menu-q">Search products</label>
+      <input id="bce-menu-q" type="search" name="query" placeholder="Search products" autocomplete="off" enterkeyhint="search">
+      <button class="bce-menu-btn" type="submit">Search</button>
+    </form>
+  </div>
+</div></div>
+<!-- ================= NAV END ================= -->

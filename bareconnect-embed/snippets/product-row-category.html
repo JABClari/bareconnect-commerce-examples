@@ -1,0 +1,101 @@
+<!--
+  Snippet: product row from one category
+  What it does: the newest products of one category in a row that scrolls sideways, with a
+  View all link to the category page. Sale and sold-out badges show only when they apply.
+  The whole block is left out when the category has no products (or the slug is wrong).
+  Change: the category slug home-scents (it appears five times; use your category's URL slug,
+  the last part of its link), the number of products after limit, and the colours in BASE.
+  To use a collection instead, change category to collection in all five places.
+  Stitch: an if on the category's product count; the category name and url; one loop over the
+  category's products with sort newest and limit 8; per product the url, image, name, price,
+  comparePrice, discountLabel, onSale and inStock.
+  Paste the whole file into one BareX Custom Code section. No JavaScript.
+-->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+
+<!-- ================= STYLES START ================= -->
+<style>
+/* ================= BASE START ================= */
+.bce-root {
+  --bce-bg: #F6F2EB; --bce-ink: #1D1915; --bce-muted: #5C534A; --bce-line: rgba(29, 25, 21, .14);
+  --bce-accent: #9A3F1C; --bce-on-accent: #FFFFFF;
+  --bce-sans: var(--titleFontFamily, "Inter"), system-ui, sans-serif;
+  position: relative; isolation: isolate; width: 100%; min-width: 0; max-width: 100%;
+  background-color: var(--bce-bg); color: var(--bce-ink); font-family: var(--bce-sans);
+  font-size: 16px; line-height: 1.55; text-align: left;
+}
+.bce-root:not(.bce-portal) { overflow-x: clip; }
+:has(> .bce-root), :has(> :only-child > .bce-root) { padding-top: 0 !important; padding-bottom: 0 !important; }
+.bce-root :where(h1, h2, h3, p, li, summary, label, dt, dd) { color: inherit; font: inherit; line-height: inherit; letter-spacing: inherit; margin: 0; }
+.bce-root :where(ul, ol) { list-style: none; margin: 0; padding: 0; }
+.bce-root :where(a) { color: inherit; text-decoration: none; }
+.bce-root :where(button) { background: none; }
+.bce-root :where(a, button, input, summary):focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+.bce-root .bce-sizer { display: block; height: 0; overflow: hidden; visibility: hidden; font-size: 40px; line-height: 0; }
+.bce-root .bce-sizer::before { content: "x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x"; }
+.bce-root .bce-cq { container: bce / inline-size; }
+.bce-root .bce-wrap { max-width: 1120px; margin: 0 auto; padding: 0 32px; }
+.bce-root .bce-sr { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+@container bce (max-width: 560px) { .bce-root .bce-wrap { padding: 0 20px; } }
+/* ================= BASE END ================= */
+
+/* ================= ROW START ================= */
+.bce-root .bce-row { padding: 64px 0; }
+.bce-root .bce-row-head { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; margin-bottom: 24px; }
+.bce-root .bce-row-h2 { font-size: clamp(26px, 3.4cqi, 38px); font-weight: 700; line-height: 1.15; letter-spacing: -.01em; }
+.bce-root .bce-row-more { flex: 0 0 auto; font-size: 15px; font-weight: 600; text-decoration: underline; text-underline-offset: 4px; }
+.bce-root .bce-rail {
+  display: grid; grid-auto-flow: column; grid-auto-columns: calc((100% - 3 * 20px) / 4); gap: 20px;
+  overflow-x: auto; contain: inline-size; scroll-snap-type: x mandatory; scroll-padding-inline: 0;
+  padding-bottom: 12px; scrollbar-width: thin;
+}
+.bce-root .bce-card { min-width: 0; scroll-snap-align: start; }
+.bce-root .bce-card-link { display: block; }
+.bce-root .bce-card-media { position: relative; aspect-ratio: 4 / 5; border-radius: 14px; overflow: hidden; background: rgba(29, 25, 21, .06); }
+.bce-root .bce-card-media img { display: block; width: 100%; height: 100%; max-width: none; object-fit: cover; transition: scale .5s cubic-bezier(.2, .7, .2, 1); }
+.bce-root .bce-card-link:hover .bce-card-media img { scale: 1.04; }
+.bce-root .bce-badge { position: absolute; top: 10px; left: 10px; padding: 3px 10px; border-radius: 999px; background: #FFFFFF; color: var(--bce-ink); font-size: 12px; font-weight: 600; }
+.bce-root .bce-badge-out { left: auto; right: 10px; background: var(--bce-ink); color: #FFFFFF; }
+.bce-root .bce-card-name { margin-top: 12px; font-size: 15px; font-weight: 600; line-height: 1.35; }
+.bce-root .bce-card-price { margin-top: 2px; font-size: 15px; color: var(--bce-muted); }
+.bce-root .bce-card-price s { margin-left: 6px; }
+@container bce (max-width: 900px) { .bce-root .bce-rail { grid-auto-columns: calc((100% - 2 * 20px) / 2.6); } }
+@container bce (max-width: 560px) {
+  .bce-root .bce-row { padding: 48px 0; }
+  .bce-root .bce-rail { grid-auto-columns: 68%; gap: 14px; }
+}
+@media (prefers-reduced-motion: reduce) { .bce-root .bce-card-media img { transition: none; } }
+/* ================= ROW END ================= */
+</style>
+<!-- ================= STYLES END ================= -->
+
+<!-- ================= ROW START ================= -->
+{{ if category.home-scents.productCount > 0 }}
+<div class="bce-root" id="bce-row"><div class="bce-sizer" aria-hidden="true"></div><div class="bce-cq">
+  <section class="bce-row" aria-labelledby="bce-row-title">
+    <div class="bce-wrap">
+      <div class="bce-row-head">
+        <h2 class="bce-row-h2" id="bce-row-title">{{ category.home-scents.name }}</h2>
+        <a class="bce-row-more" href="{{ category.home-scents.url }}">View all</a>
+      </div>
+      <ul class="bce-rail">
+{{ for p in category.home-scents.products sort newest limit 8 }}
+        <li class="bce-card">
+          <a class="bce-card-link" href="{{ p.url }}">
+            <div class="bce-card-media">
+              {{ if p.image }}<img src="{{ p.image }}" alt="{{ p.name }}" width="480" height="600" loading="lazy" decoding="async">{{ endif }}
+              {{ if p.discountLabel }}<span class="bce-badge">{{ p.discountLabel }}</span>{{ endif }}
+              {{ if not p.inStock }}<span class="bce-badge bce-badge-out">Sold out</span>{{ endif }}
+            </div>
+            <p class="bce-card-name">{{ p.name }}</p>
+            <p class="bce-card-price">{{ p.price }}{{ if p.onSale }}<s><span class="bce-sr">Was </span>{{ p.comparePrice }}</s>{{ endif }}</p>
+          </a>
+        </li>
+{{ end }}
+      </ul>
+    </div>
+  </section>
+</div></div>
+{{ endif }}
+<!-- ================= ROW END ================= -->

@@ -1,0 +1,98 @@
+<!--
+  Snippet: reveal on scroll, CSS only
+  What it does: elements with the class bce-reveal rise and fade in as they scroll into view.
+  It is pure CSS (a scroll-driven animation), so:
+    - content is fully visible before, during and without any JavaScript;
+    - it starts at 45 percent opacity, never 0, so nothing is ever hidden;
+    - browsers without scroll-driven animations simply show the content still;
+    - people who ask for reduced motion get no movement at all.
+  Use: copy the REVEAL block of the CSS into your own page, then add bce-reveal to any
+  element (bce-reveal-late for a slightly later start). The story section below is a demo.
+  Change: the demo text, the distance (18px) and the colours in BASE.
+  Stitch: none.
+  Paste the whole file into one BareX Custom Code section.
+-->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+
+<!-- ================= STYLES START ================= -->
+<style>
+/* ================= BASE START ================= */
+.bce-root {
+  --bce-bg: #F6F2EB; --bce-ink: #1D1915; --bce-muted: #5C534A; --bce-line: rgba(29, 25, 21, .14);
+  --bce-accent: #9A3F1C; --bce-on-accent: #FFFFFF;
+  --bce-sans: var(--titleFontFamily, "Inter"), system-ui, sans-serif;
+  position: relative; isolation: isolate; width: 100%; min-width: 0; max-width: 100%;
+  background-color: var(--bce-bg); color: var(--bce-ink); font-family: var(--bce-sans);
+  font-size: 16px; line-height: 1.55; text-align: left;
+}
+.bce-root:not(.bce-portal) { overflow-x: clip; }
+:has(> .bce-root), :has(> :only-child > .bce-root) { padding-top: 0 !important; padding-bottom: 0 !important; }
+.bce-root :where(h1, h2, h3, p, li, summary, label, dt, dd) { color: inherit; font: inherit; line-height: inherit; letter-spacing: inherit; margin: 0; }
+.bce-root :where(ul, ol) { list-style: none; margin: 0; padding: 0; }
+.bce-root :where(a) { color: inherit; text-decoration: none; }
+.bce-root :where(button) { background: none; }
+.bce-root :where(a, button, input, summary):focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+.bce-root .bce-sizer { display: block; height: 0; overflow: hidden; visibility: hidden; font-size: 40px; line-height: 0; }
+.bce-root .bce-sizer::before { content: "x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x"; }
+.bce-root .bce-cq { container: bce / inline-size; }
+.bce-root .bce-wrap { max-width: 1120px; margin: 0 auto; padding: 0 32px; }
+.bce-root .bce-sr { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+@container bce (max-width: 560px) { .bce-root .bce-wrap { padding: 0 20px; } }
+/* ================= BASE END ================= */
+
+/* ================= REVEAL START ================= */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .bce-root .bce-reveal { animation: bce-rise linear both; animation-timeline: view(); animation-range: entry 0% entry 55%; }
+    .bce-root .bce-reveal-late { animation-range: entry 15% entry 70%; }
+  }
+}
+@keyframes bce-rise { from { opacity: .45; translate: 0 18px; } }
+/* ================= REVEAL END ================= */
+
+/* ================= STORY START ================= */
+.bce-root .bce-story { padding: 88px 0; }
+.bce-root .bce-story-h2 { font-size: clamp(28px, 4.2cqi, 48px); font-weight: 700; line-height: 1.1; letter-spacing: -.015em; max-width: 18ch; margin-bottom: 40px; text-wrap: balance; }
+.bce-root .bce-points { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+.bce-root .bce-point { padding: 28px; border-radius: 16px; background: #FFFFFF; box-shadow: 0 0 0 1px var(--bce-line); }
+.bce-root .bce-num { display: block; margin-bottom: 28px; font-size: 14px; font-weight: 600; color: var(--bce-muted); }
+.bce-root .bce-point h3 { font-size: 20px; font-weight: 700; line-height: 1.25; margin-bottom: 8px; }
+.bce-root .bce-point p { color: var(--bce-muted); }
+@container bce (max-width: 760px) { .bce-root .bce-points { grid-template-columns: minmax(0, 1fr); gap: 14px; } }
+@container bce (max-width: 560px) {
+  .bce-root .bce-story { padding: 56px 0; }
+  .bce-root .bce-story-h2 { margin-bottom: 28px; }
+  .bce-root .bce-point { padding: 22px; }
+  .bce-root .bce-num { margin-bottom: 16px; }
+}
+/* ================= STORY END ================= */
+</style>
+<!-- ================= STYLES END ================= -->
+
+<!-- ================= STORY START ================= -->
+<div class="bce-root" id="bce-story"><div class="bce-sizer" aria-hidden="true"></div><div class="bce-cq">
+  <section class="bce-story" aria-labelledby="bce-story-title">
+    <div class="bce-wrap">
+      <h2 class="bce-story-h2 bce-reveal" id="bce-story-title">Made slowly, in small batches</h2>
+      <ul class="bce-points">
+        <li class="bce-point bce-reveal">
+          <span class="bce-num">01</span>
+          <h3>Poured by hand</h3>
+          <p>Every candle is poured, cured and labelled in our studio, forty at a time.</p>
+        </li>
+        <li class="bce-point bce-reveal bce-reveal-late">
+          <span class="bce-num">02</span>
+          <h3>Clean soy wax</h3>
+          <p>Plant wax and cotton wicks for a steady flame and a slow, even burn.</p>
+        </li>
+        <li class="bce-point bce-reveal bce-reveal-late">
+          <span class="bce-num">03</span>
+          <h3>Refill, not replace</h3>
+          <p>Bring back an empty jar and we will refill it for less than a new candle.</p>
+        </li>
+      </ul>
+    </div>
+  </section>
+</div></div>
+<!-- ================= STORY END ================= -->

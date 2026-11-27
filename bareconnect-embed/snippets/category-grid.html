@@ -1,0 +1,84 @@
+<!--
+  Snippet: category grid
+  What it does: a grid of the store's categories, each a card with its image, name and number
+  of items, linking to the category page. A category without an image gets a plain tile.
+  Change: the heading, how many show (limit 6), the sort (name, newest or oldest), and the
+  colours in BASE. To show collections instead, change the loop source from categories to
+  collections (the fields are the same).
+  Stitch: one loop over categories with sort name and limit 6; per category the url, image,
+  name and productCount, with an if/else for the image and for one item or many.
+  Paste the whole file into one BareX Custom Code section. No JavaScript.
+-->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+
+<!-- ================= STYLES START ================= -->
+<style>
+/* ================= BASE START ================= */
+.bce-root {
+  --bce-bg: #F6F2EB; --bce-ink: #1D1915; --bce-muted: #5C534A; --bce-line: rgba(29, 25, 21, .14);
+  --bce-accent: #9A3F1C; --bce-on-accent: #FFFFFF;
+  --bce-sans: var(--titleFontFamily, "Inter"), system-ui, sans-serif;
+  position: relative; isolation: isolate; width: 100%; min-width: 0; max-width: 100%;
+  background-color: var(--bce-bg); color: var(--bce-ink); font-family: var(--bce-sans);
+  font-size: 16px; line-height: 1.55; text-align: left;
+}
+.bce-root:not(.bce-portal) { overflow-x: clip; }
+:has(> .bce-root), :has(> :only-child > .bce-root) { padding-top: 0 !important; padding-bottom: 0 !important; }
+.bce-root :where(h1, h2, h3, p, li, summary, label, dt, dd) { color: inherit; font: inherit; line-height: inherit; letter-spacing: inherit; margin: 0; }
+.bce-root :where(ul, ol) { list-style: none; margin: 0; padding: 0; }
+.bce-root :where(a) { color: inherit; text-decoration: none; }
+.bce-root :where(button) { background: none; }
+.bce-root :where(a, button, input, summary):focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+.bce-root .bce-sizer { display: block; height: 0; overflow: hidden; visibility: hidden; font-size: 40px; line-height: 0; }
+.bce-root .bce-sizer::before { content: "x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x"; }
+.bce-root .bce-cq { container: bce / inline-size; }
+.bce-root .bce-wrap { max-width: 1120px; margin: 0 auto; padding: 0 32px; }
+.bce-root .bce-sr { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+@container bce (max-width: 560px) { .bce-root .bce-wrap { padding: 0 20px; } }
+/* ================= BASE END ================= */
+
+/* ================= CATEGORIES START ================= */
+.bce-root .bce-cats { padding: 64px 0; }
+.bce-root .bce-cats-h2 { font-size: clamp(26px, 3.4cqi, 38px); font-weight: 700; line-height: 1.15; letter-spacing: -.01em; margin-bottom: 24px; }
+.bce-root .bce-cat-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+.bce-root .bce-cat { display: block; min-width: 0; }
+.bce-root .bce-cat-media { position: relative; aspect-ratio: 4 / 3; border-radius: 14px; overflow: hidden; background: rgba(29, 25, 21, .06); }
+.bce-root .bce-cat-media img { display: block; width: 100%; height: 100%; max-width: none; object-fit: cover; transition: scale .5s cubic-bezier(.2, .7, .2, 1); }
+.bce-root .bce-cat:hover .bce-cat-media img { scale: 1.04; }
+.bce-root .bce-cat-tile { position: absolute; inset: 0; display: grid; place-items: center; padding: 16px; text-align: center; font-size: clamp(20px, 2.4cqi, 28px); font-weight: 700; background: linear-gradient(135deg, rgba(29, 25, 21, .04), rgba(29, 25, 21, .12)); }
+.bce-root .bce-cat-name { margin-top: 12px; font-size: 16px; font-weight: 600; line-height: 1.3; }
+.bce-root .bce-cat-count { font-size: 14px; color: var(--bce-muted); }
+@container bce (max-width: 760px) { .bce-root .bce-cat-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; } }
+@container bce (max-width: 560px) {
+  .bce-root .bce-cats { padding: 48px 0; }
+  .bce-root .bce-cat-grid { gap: 14px 12px; }
+  .bce-root .bce-cat-tile { font-size: 18px; }
+}
+@media (prefers-reduced-motion: reduce) { .bce-root .bce-cat-media img { transition: none; } }
+/* ================= CATEGORIES END ================= */
+</style>
+<!-- ================= STYLES END ================= -->
+
+<!-- ================= CATEGORIES START ================= -->
+<div class="bce-root" id="bce-cats"><div class="bce-sizer" aria-hidden="true"></div><div class="bce-cq">
+  <section class="bce-cats" aria-labelledby="bce-cats-title">
+    <div class="bce-wrap">
+      <h2 class="bce-cats-h2" id="bce-cats-title">Shop by room</h2>
+      <ul class="bce-cat-grid">
+{{ for c in categories sort name limit 6 }}
+        <li>
+          <a class="bce-cat" href="{{ c.url }}">
+            <div class="bce-cat-media">
+              {{ if c.image }}<img src="{{ c.image }}" alt="" width="640" height="480" loading="lazy" decoding="async">{{ else }}<span class="bce-cat-tile" aria-hidden="true">{{ c.name }}</span>{{ endif }}
+            </div>
+            <p class="bce-cat-name">{{ c.name }}</p>
+            <p class="bce-cat-count">{{ if c.productCount = 1 }}1 item{{ else }}{{ c.productCount }} items{{ endif }}</p>
+          </a>
+        </li>
+{{ end }}
+      </ul>
+    </div>
+  </section>
+</div></div>
+<!-- ================= CATEGORIES END ================= -->
