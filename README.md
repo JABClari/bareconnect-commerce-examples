@@ -1,69 +1,98 @@
-# Bareconnect — Commerce Examples
+# Bareconnect Commerce Examples
 
-Runnable example code for building on **Bareconnect**, the commerce backend — products, carts,
-orders, checkout, payments, and an admin — that your storefront or app talks to.
+Ready-to-use code for building on **Bareconnect**: pages you paste into your store, and small
+apps that talk to your store's catalogue, cart, checkout and orders.
 
-This is the **run** repo. Its companion, [`bareconnect-skills`](https://github.com/bareconnect/bareconnect-skills),
-is the **read** repo: API reference, machine-readable OpenAPI specs, and AI-builder skills. Read there,
-run here.
+## What you can do here
 
-| | Repo | What it is |
+- **Add custom pages to your store.** Paste hand-built HTML into the BareX builder and have it
+  look right on every screen.
+- **Show live products with Stitch.** Product and category tokens that Bareconnect fills in on
+  the server. No key, no API call, no JavaScript.
+- **Copy ready blocks.** Hero with search, product rows, category grid, FAQ, phone menu, contact.
+- **Check code you already have.** An AI prompt that audits your page and hands back a fixed copy.
+
+## Quick start
+
+1. In the Bareconnect admin, open the **BareX builder** and add a **Custom Code** section.
+2. Paste a snippet, for example [`hero-search.html`](./bareconnect-embed/snippets/hero-search.html)
+   or [`category-grid.html`](./bareconnect-embed/snippets/category-grid.html).
+3. Save and open your store. The block shows your real products and categories, and the search
+   box opens your shop page.
+
+Opened straight from disk, the `{{ ... }}` tokens show as plain text. That's expected: Bareconnect
+fills them in on the server.
+
+## What's inside
+
+| Folder | What it is | Key needed |
 |---|---|---|
-| 📖 | `bareconnect-skills` | API reference, OpenAPI specs, AI-builder skills (Lovable, Cursor, Bolt, Claude, …) |
-| ▶️ | **`bareconnect-commerce-examples`** (this repo) | Clone-and-run example apps that talk to a real Bareconnect store |
+| [`bareconnect-embed/`](./bareconnect-embed) | The rules for pages that work inside the builder, as a skill for AI tools, plus a starter page | none |
+| [`bareconnect-embed/snippets/`](./bareconnect-embed/snippets) | Eight copy-paste blocks, each tested in a store | none |
+| [`stitch/`](./stitch) | Stitch template tokens and a live product grid | none |
+| [`vanilla-storefront/`](./vanilla-storefront) | A storefront in plain HTML and JS: live catalogue, cart, Bareconnect checkout | publishable |
+| [`node-headless/`](./node-headless) | Node scripts for the server: list stores, read and fulfil orders, raise invoices | secret |
+| [`ucp-agent/`](./ucp-agent) | Coming soon: an AI agent that finds a store and places an order | UCP token |
 
----
+## Use with AI
 
-## Examples
+The [`bareconnect-embed`](./bareconnect-embed) folder is a skill for Claude Code and a rule file
+for other AI builders (Cursor, Lovable, Bolt, ChatGPT).
 
-| Example | Stack | Key it uses | What it shows |
-|---|---|---|---|
-| [`vanilla-storefront`](./vanilla-storefront) | HTML + JS, **zero dependencies** | publishable | Live catalog → cart → Bareconnect-hosted checkout |
-| [`node-headless`](./node-headless) | **Node 20.6+, zero dependencies** | secret (server-side) | List stores, read orders (with profit), fulfil, and raise Simple Books invoices — server-to-server |
-| [`stitch`](./stitch) | HTML in the BareX builder | **none** (server-rendered) | Live products & categories inside a Custom Code section via Stitch tokens |
-| [`bareconnect-embed`](./bareconnect-embed) | HTML + CSS in the BareX builder, **skill for Claude Code / AI builders** | **none** | Rules, a test list and a starter page for hand-built pages that survive the builder's Custom Code embed |
-| [`ucp-agent`](./ucp-agent) _(soon)_ | Node 20.6+ | UCP token | An AI agent discovers a store and places an order |
+```bash
+mkdir -p ~/.claude/skills && cp -R bareconnect-embed ~/.claude/skills/
+```
 
-> [`vanilla-storefront`](./vanilla-storefront), [`node-headless`](./node-headless),
-> [`stitch`](./stitch) and [`bareconnect-embed`](./bareconnect-embed) are complete and runnable today. Examples marked _(soon)_ are scaffolded with a
-> README + the spec they build on, and are the best place to contribute.
+Then use a prompt:
 
----
+| Prompt | Use it to |
+|---|---|
+| [`PROMPTS.md`](./bareconnect-embed/PROMPTS.md), prompt (a) | Build a new page for your store |
+| [`PROMPTS.md`](./bareconnect-embed/PROMPTS.md), prompt (b), or [`AUDIT.md`](./bareconnect-embed/AUDIT.md) | Check your existing code and get a fixed, paste-ready copy |
 
-## Two kinds of key — pick by where your code runs
+With other tools, paste [`SKILL.md`](./bareconnect-embed/SKILL.md) into the project rules or the
+first message.
 
-Bareconnect issues two credentials; the difference is simply **where the key can safely live**.
+## Stitch basics
 
-- **Publishable key** (`bcpk_live_…`) → the browser / AI build tools. Safe to expose. Can **shop**:
-  read published products, build a cart, start checkout. Cannot touch the admin. Used by
-  [`vanilla-storefront`](./vanilla-storefront).
-- **Secret key** → your server only. Never in a browser, a prompt, or a commit. Can do **everything**
-  (orders, catalog, fulfil, refund). Used by [`node-headless`](./node-headless).
+| You want | Write |
+|---|---|
+| One value | `{{ product.SLUG.name }}`, `{{ category.SLUG.image }}`, `{{ store.name }}` |
+| A loop | `{{ for p in products }} ... {{ end }}` |
+| A loop from one category | `{{ for p in category.SLUG.products sort newest limit 8 }} ... {{ end }}` |
+| A filter | `{{ for p in products where onSale and inStock }} ... {{ end }}` |
+| A condition | `{{ if p.onSale }} ... {{ else }} ... {{ endif }}` |
 
-> **Rule of thumb:** code in a browser → **publishable** key. Code on a server you control → you may
-> use a **secret** key. Never put a secret key anywhere a user could see it.
+- `SLUG` is the last part of the item's link.
+- Loop sources: `products`, `categories`, `collections`, `pages`, `category.SLUG.products`,
+  `collection.SLUG.products`. Up to 50 items per loop.
+- Sort by `newest`, `oldest`, `price_asc`, `price_desc` or `name`; add `offset N` and `limit N`.
+- Prices come formatted with the currency. Don't add a symbol.
+- Never write a token inside a comment: Stitch runs it.
 
-Every example reads its keys from a **git-ignored** `config.js` / `.env` (each ships a
-`.example` you copy). Nothing secret is ever committed.
+More in [`stitch/`](./stitch) and the full reference in the
+[stitch skill](https://github.com/JABClari/bareconnect-skills/tree/main/skills/stitch).
 
----
+## Keys, for the app examples
 
-## Getting your keys
+| Key | Where it lives | What it can do |
+|---|---|---|
+| Publishable (`bcpk_live_...`) | the browser, AI build tools | read products, build a cart, start checkout |
+| Secret | your server only | everything: orders, catalogue, fulfil, refund |
 
-1. Create a store on [Bareconnect](https://bareconnect.com).
-2. In the admin, open **Settings → Connect**.
-3. Copy your **Store reference** (`bcs_…`) and **publishable key** (`bcpk_live_…`). For server
-   examples, request a **secret key** there too.
-4. Add your local dev origin (e.g. `http://localhost:3000`) to the storefront's **allowed origins**
-   so the browser example isn't blocked by CORS.
+Get them in the admin under **Settings, Connect**, and add your local address (for example
+`http://localhost:3000`) to the storefront's allowed origins. Each example reads its keys from a
+git-ignored `config.js` or `.env`, and ships an `.example` copy. Never commit a key.
 
----
+## Contributing
 
-## Support
+Pull requests are welcome. Good places to start: the [`ucp-agent`](./ucp-agent) scaffold, a new
+snippet in [`bareconnect-embed/snippets`](./bareconnect-embed/snippets) that follows
+[`SKILL.md`](./bareconnect-embed/SKILL.md), or a fix to any example. Keep examples small, with no
+real store data or keys. API reference and specs live in
+[`bareconnect-skills`](https://github.com/JABClari/bareconnect-skills). Questions or a key for
+your integration: **partners@bareconnect.com**.
 
-- Reference & specs: [`bareconnect-skills`](https://github.com/bareconnect/bareconnect-skills)
-- A key for your integration / questions: **partners@bareconnect.com**
+## Licence
 
-## License
-
-MIT — see [LICENSE](./LICENSE).
+MIT. See [LICENSE](./LICENSE).
